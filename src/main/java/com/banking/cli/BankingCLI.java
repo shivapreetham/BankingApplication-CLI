@@ -17,11 +17,9 @@ import java.util.Optional;
 import java.util.Scanner;
 
 /**
- * Interactive CLI Interface for Banking System Run with: java -jar app.jar
- * --spring.profiles.active=cli
+ * Interactive CLI Interface for Banking System
  */
 @Component
-@Profile("cli")
 @RequiredArgsConstructor
 public class BankingCLI implements CommandLineRunner {
 

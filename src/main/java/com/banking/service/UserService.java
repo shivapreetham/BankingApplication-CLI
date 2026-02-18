@@ -2,7 +2,6 @@ package com.banking.service;
 
 import com.banking.model.User;
 import com.banking.repository.UserRepository;
-import com.banking.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -109,19 +108,5 @@ public class UserService {
         // Encode and set new password
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
-    }
-
-    /**
-     * Convert User entity to UserResponse DTO
-     */
-    public UserResponse convertToResponse(User user) {
-        return new UserResponse(
-                user.getUserId(),
-                user.getUsername(),
-                user.getEmail(),
-                user.getPhone(),
-                user.getAddress(),
-                user.getCreatedDate()
-        );
     }
 }

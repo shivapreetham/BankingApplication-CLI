@@ -12,4 +12,9 @@ public class BankingApplication {
     public static void main(String[] args) {
         SpringApplication.run(BankingApplication.class, args);
     }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 }
